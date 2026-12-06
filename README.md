@@ -60,3 +60,20 @@ npm start
 ```
 
 To deploy your own copy, import the repository into Vercel using the Next.js preset and add the same two environment variables. Redeploy after changing them.
+
+## Supabase keep-alive
+
+The [keep-alive workflow](./.github/workflows/supabase-keep-alive.yml) reads one post ID every eight hours. It does not create or change posts.
+
+After pushing the workflow to `main`, open your GitHub repository's **Settings → Secrets and variables → Actions** and add two repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `SUPABASE_URL` | Your `NEXT_PUBLIC_SUPABASE_URL` value |
+| `SUPABASE_ANON_KEY` | Your `NEXT_PUBLIC_SUPABASE_ANON_KEY` value (publishable or legacy anon key) |
+
+Go to **Actions → Supabase keep-alive → Run workflow** to check the connection. Vercel environment variables are not shared with GitHub Actions.
+
+[Supabase](https://supabase.com/docs/guides/platform/free-project-pausing) says a few database requests each day typically prevent inactivity pausing on the Free plan. This workflow cannot guarantee uptime or resume an already paused project; resume it in the Supabase dashboard first. Paid plans do not pause for inactivity.
+
+[GitHub disables scheduled workflows](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows) in public repositories after 60 days without repository activity. Keep an eye on workflow failures and Supabase pause warning emails.
